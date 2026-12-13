@@ -2798,12 +2798,12 @@ const JOURS = [
   /* 13 */ {cat:"CAD", tier:"or", quoi:"Baguettes", nom:"Baguettes", acces:"paquet",
    titre:"Les baguettes de ce soir",
    texte:"Des baguettes pour notre soirée sushis de ce soir. Et elles sont à toi, pour les prochaines fois."},
-  /* 14 */ {cat:"CAD", tier:"or", quoi:"Un livre", nom:"Livre", acces:"paquet",
+  /* 14 */ {cat:"INV", tier:"or", quoi:"Appli", nom:"365 à deux", acces:"lien", lien:"https://fdosset9-ops.github.io/365-a-deux/",
+   titre:"365 jours à deux",
+   texte:["Aujourd'hui, une appli rien qu'à nous : 365 jours à deux.","Comme on ne se prend jamais en photo, ça va être notre moyen de se faire des souvenirs tous les deux, une photo par jour."]},
+  /* 15 */ {cat:"CAD", tier:"or", quoi:"Un livre", nom:"Livre", acces:"paquet",
    titre:"Un deuxième livre",
    texte:"Parce qu'un seul ne suffit pas pour tenir jusqu'à Noël."},
-  /* 15 */ {cat:"JEU", tier:"or", quoi:"Wordle", nom:"Wordle", acces:"lien", lien:"wordle.html#jeanne",
-   titre:"Cinq mots à deviner",
-   texte:"Cinq mots à deviner. Aucun indice, aucun thème : ils sont tirés un peu au hasard, et pas forcément simples."},
   /* 16 */ {cat:"INV", tier:"or", quoi:"", nom:"André Rieu", acces:"", video:"https://youtu.be/Iz8AvRU4DTM",
    titre:"André Rieu à l'Accor Arena",
    texte:["Une invitation au concert d'André Rieu, à l'Accor Arena.","Par contre, il va falloir que tu règles cette histoire avec les filles."]},
@@ -2813,15 +2813,15 @@ const JOURS = [
   /* 18 */ {cat:"JEU", tier:"or", quoi:"Mots croisés", nom:"Mots croisés", acces:"lien", lien:"mots.html#copains",
    titre:"Mots croisés, spécial copains",
    texte:"Une grille réalisée par tes potes, avec leurs définitions, leurs souvenirs."},
-  /* 19 */ {cat:"ANN", tier:"fete", fete:"Marie-Françoise", sceau:"MF", quoi:"Matcha", nom:"Marie-Françoise", acces:"paquet",
+  /* 19 */ {cat:"ANN", tier:"fete", fete:"Marie-Françoise", sceau:"MF", quoi:"Wordle", nom:"Marie-Françoise", acces:"lien", lien:"wordle.html#jeanne",
    titre:"Les 60 ans de la belle-mère",
-   texte:["Aujourd'hui, c'est l'anniversaire de ma mère, Marie-Françoise.","Et pour toi, une pause matcha, pour tes matins d'hiver."]},
+   texte:["Aujourd'hui, c'est l'anniversaire de ma mère, Marie-Françoise.","Pour toi, cinq mots à deviner. Aucun indice, aucun thème : ils sont tirés un peu au hasard, et pas forcément simples."]},
   /* 20 */ {cat:"CAD", tier:"or", quoi:"Marque-page", nom:"Marque-page", acces:"paquet",
    titre:"Pour garder ta page",
    texte:"Un marque-page fait main, rien que pour toi. Fini les pages pliées."},
-  /* 21 */ {cat:"CAD", tier:"or", quoi:"Bougie", nom:"Bougie", acces:"paquet",
-   titre:"Une bougie",
-   texte:"Pour les fins de journée d'hiver : on l'allume, on éteint la grande lumière (peut-être qu'elle sent bon)."},
+  /* 21 */ {cat:"CAD", tier:"or", quoi:"Bougie", nom:"Cocooning", acces:"paquet",
+   titre:"Une soirée cocooning",
+   texte:"Pour les fins de journée d'hiver : une bougie à allumer (peut-être qu'elle sent bon), et un matcha pour aller avec."},
   /* 22 */ {cat:"CAD", tier:"or", quoi:"Origami", nom:"Origami", acces:"paquet", paquet:"Caché dans l'appartement",
    titre:"Plié pour toi",
    texte:"Un origami fait main, avec beaucoup de patience et un nombre de ratés que je préfère garder secret."},
@@ -2860,6 +2860,7 @@ function encart(d){
 }
 /* QR code aux couleurs du calendrier : points ronds, yeux bordeaux, pastille illustrée au centre */
 const QR_ICONS = {
+  photo:'<rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M8.5 6.5l1.5-2.5h4l1.5 2.5"/><circle cx="12" cy="13" r="3.6"/>',
   micro:'<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
   note:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
   puzzle:'<path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4v-4a2 2 0 1 0 0-4z"/>',
@@ -2870,7 +2871,7 @@ const QR_ICONS = {
   grille:'<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/><rect x="9.3" y="9.3" width="5.3" height="5.3" fill="currentColor"/>',
   etoile:'<path d="M12 2.5l2.6 6 6.4.6-4.9 4.2 1.5 6.3L12 16.3l-5.6 3.3 1.5-6.3L3 9.1l6.4-.6z"/>',
 };
-const QR_BY_QUOI = {"Mots croisés":"grille","Puzzle":"puzzle","Coloriage":"crayon","Les liens":"lien","Connections":"lien","Strands":"micro","Playlist":"note","Wordle":"lettres","Piano":"piano","Wrapped":"note"};
+const QR_BY_QUOI = {"Mots croisés":"grille","Puzzle":"puzzle","Coloriage":"crayon","Les liens":"lien","Connections":"lien","Strands":"micro","Playlist":"note","Wordle":"lettres","Piano":"piano","Wrapped":"note","Appli":"photo"};
 function themedQR(text, icon){
   const q = qrcode(0, "H"); q.addData(text); q.make();
   const n = q.getModuleCount(), m = 2, S = n + m*2;
